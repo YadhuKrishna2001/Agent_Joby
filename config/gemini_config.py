@@ -1,22 +1,28 @@
+
 import os
 
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 
 
-# Load environment variables
+# Load local environment variables
 load_dotenv()
 
 
-# Get Gemini API key
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+# Get API key from Streamlit Cloud Secrets first
+try:
+    GEMINI_API_KEY = st.secrets.get("GEMINI_API_KEY", "")
+except (FileNotFoundError, AttributeError):
+    GEMINI_API_KEY = ""
+
+# If not found in Streamlit Secrets, check local .env
+GEMINI_API_KEY = GEMINI_API_KEY or os.getenv("GEMINI_API_KEY")
 
 
 # Check API key
 if not GEMINI_API_KEY:
-    raise ValueError(
-        "GEMINI_API_KEY was not found in the .env file."
-    )
+    raise ValueError("GEMINI_API_KEY is not configured.")
 
 
 # Gemini model
