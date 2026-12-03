@@ -1,0 +1,7 @@
+git stash push -m "Save generated resume files" -- tailored_resume.docx tailored_resume.pdf uploaded_resume.pdfstreamlit
+google-genai
+python-dotenv
+pymupdf
+python-docx
+reportlab
+psycopg[binary]
